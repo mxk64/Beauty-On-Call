@@ -1,0 +1,1029 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Beauty on Call | On-Demand Beauty & Salon Booking Platform</title>
+  <meta name="description" content="Beauty on Call connects clients with top salons and verified freelance makeup artists across Bahrain and the GCC with real-time slot scheduling and 24/7 AI Beauty Concierge." />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            brand: {
+              plum: '#7A2840',
+              plumDark: '#58192C',
+              rose: '#C87D8D',
+              blush: '#FAF3F4',
+              cream: '#FFFDFD',
+              gold: '#C59B5F',
+              charcoal: '#23181C',
+              muted: '#6E5A60'
+            }
+          },
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', '"Cairo"', 'sans-serif'],
+            serif: ['"Cormorant Garamond"', '"Cairo"', 'serif'],
+            arabic: ['"Cairo"', 'sans-serif']
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    body {
+      background-color: #FFFDFD;
+      color: #23181C;
+    }
+    [dir="rtl"] body, [dir="rtl"] * {
+      font-family: 'Cairo', sans-serif !important;
+    }
+    .page-section {
+      display: none;
+      animation: fadeIn 0.35s ease-out;
+    }
+    .page-section.active {
+      display: block;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .glass-card {
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(122, 40, 64, 0.1);
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-brand-plum selection:text-white">
+
+  <!-- Top Navigation Bar -->
+  <header class="sticky top-0 z-50 bg-white/95 backdrop-blur-md border-b border-brand-plum/10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-20">
+        <!-- Brand Logo -->
+        <button onclick="navigateTo('home')" class="flex items-center gap-3 text-left focus:outline-none group">
+          <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-brand-plum to-brand-plumDark flex items-center justify-center text-white shadow-md group-hover:scale-105 transition">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M9.813 15.904L9 18.75l-.813-2.846a4.5 4.5 0 00-3.09-3.09L2.25 12l2.846-.813a4.5 4.5 0 003.09-3.09L9 5.25l.813 2.846a4.5 4.5 0 003.09 3.09L15.75 12l-2.846.813a4.5 4.5 0 00-3.09 3.09zM18.259 8.715L18 9.75l-.259-1.035a3.375 3.375 0 00-2.455-2.456L14.25 6l1.036-.259a3.375 3.375 0 002.455-2.456L18 2.25l.259 1.035a3.375 3.375 0 002.456 2.456L21.75 6l-1.035.259a3.375 3.375 0 00-2.456 2.456z" />
+            </svg>
+          </div>
+          <div>
+            <span class="font-serif text-2xl font-bold tracking-tight text-brand-plum block leading-none">Beauty on Call</span>
+            <span class="text-[11px] uppercase tracking-[0.2em] text-brand-muted font-medium" data-i18n="brandTag">GCC Beauty Tech</span>
+          </div>
+        </button>
+
+        <!-- Desktop Navigation Links -->
+        <nav class="hidden lg:flex items-center gap-7 text-sm font-medium text-brand-charcoal">
+          <button onclick="navigateTo('home')" data-nav="home" class="nav-link text-brand-plum font-semibold transition hover:text-brand-plum" data-i18n="navHome">Home</button>
+          <button onclick="navigateTo('about')" data-nav="about" class="nav-link transition hover:text-brand-plum" data-i18n="navAbout">About Us</button>
+          <button onclick="navigateTo('services')" data-nav="services" class="nav-link transition hover:text-brand-plum" data-i18n="navServices">Services & Solutions</button>
+          <button onclick="navigateTo('features')" data-nav="features" class="nav-link transition hover:text-brand-plum" data-i18n="navFeatures">Product Features</button>
+          <button onclick="navigateTo('demo')" data-nav="demo" class="nav-link transition hover:text-brand-plum flex items-center gap-1.5">
+            <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+            <span data-i18n="navDemo">Interactive Demo</span>
+          </button>
+          <button onclick="navigateTo('contact')" data-nav="contact" class="nav-link transition hover:text-brand-plum" data-i18n="navContact">Contact Us</button>
+        </nav>
+
+        <!-- Actions: Language Switcher & CTA -->
+        <div class="flex items-center gap-3">
+          <button onclick="toggleLanguage()" id="langBtn" class="px-3.5 py-2 rounded-full border border-brand-plum/20 text-xs font-semibold text-brand-plum hover:bg-brand-blush transition">
+            العربية
+          </button>
+          <button onclick="navigateTo('demo')" class="hidden sm:inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-brand-plum text-white text-sm font-semibold shadow-sm hover:bg-brand-plumDark transition" data-i18n="navCta">
+            Try Live App
+          </button>
+          <button onclick="toggleMobileMenu()" class="lg:hidden p-2 rounded-xl text-brand-charcoal hover:bg-brand-blush" aria-label="Menu">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+            </svg>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Mobile Dropdown Menu -->
+    <div id="mobileMenu" class="hidden lg:hidden bg-white border-t border-brand-plum/10 px-6 py-4 space-y-3">
+      <button onclick="navigateTo('home'); toggleMobileMenu()" class="block w-full text-start py-2 font-medium text-brand-charcoal hover:text-brand-plum" data-i18n="navHome">Home</button>
+      <button onclick="navigateTo('about'); toggleMobileMenu()" class="block w-full text-start py-2 font-medium text-brand-charcoal hover:text-brand-plum" data-i18n="navAbout">About Us</button>
+      <button onclick="navigateTo('services'); toggleMobileMenu()" class="block w-full text-start py-2 font-medium text-brand-charcoal hover:text-brand-plum" data-i18n="navServices">Services & Solutions</button>
+      <button onclick="navigateTo('features'); toggleMobileMenu()" class="block w-full text-start py-2 font-medium text-brand-charcoal hover:text-brand-plum" data-i18n="navFeatures">Product Features</button>
+      <button onclick="navigateTo('demo'); toggleMobileMenu()" class="block w-full text-start py-2 font-semibold text-brand-plum" data-i18n="navDemo">Interactive Demo</button>
+      <button onclick="navigateTo('contact'); toggleMobileMenu()" class="block w-full text-start py-2 font-medium text-brand-charcoal hover:text-brand-plum" data-i18n="navContact">Contact Us</button>
+    </div>
+  </header>
+
+  <!-- ==================== 1. HOME PAGE ==================== -->
+  <main id="page-home" class="page-section active">
+    <!-- Hero Section -->
+    <section class="relative overflow-hidden bg-gradient-to-b from-brand-blush via-white to-white pt-14 pb-24">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid lg:grid-cols-12 gap-12 items-center">
+          <div class="lg:col-span-7 space-y-7">
+            <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white border border-brand-plum/15 shadow-xs text-xs font-semibold text-brand-plum">
+              <span class="w-2 h-2 rounded-full bg-brand-gold"></span>
+              <span data-i18n="heroBadge">Bahrain & GCC's All-in-One Beauty Booking Ecosystem</span>
+            </div>
+            <h1 class="font-serif text-4xl sm:text-5xl lg:text-6xl font-bold text-brand-charcoal leading-[1.12]" data-i18n="heroTitle">
+              Luxury Salon & Home Beauty Services, Booked in Seconds.
+            </h1>
+            <p class="text-lg text-brand-muted leading-relaxed max-w-2xl" data-i18n="heroSubtitle">
+              No more endless WhatsApp threads, overlapping peak-season schedules, or long waiting queues. Beauty on Call connects clients with top-rated salons and certified freelance makeup artists in real time.
+            </p>
+            <div class="flex flex-wrap items-center gap-4 pt-2">
+              <button onclick="navigateTo('demo')" class="px-7 py-4 rounded-full bg-brand-plum text-white font-semibold shadow-lg shadow-brand-plum/20 hover:bg-brand-plumDark transition flex items-center gap-2">
+                <span data-i18n="heroPrimaryBtn">Launch Interactive Demo</span>
+                <span>→</span>
+              </button>
+              <button onclick="navigateTo('services')" class="px-7 py-4 rounded-full bg-white text-brand-charcoal border border-brand-plum/20 font-semibold hover:bg-brand-blush transition" data-i18n="heroSecondaryBtn">
+                Explore Solutions
+              </button>
+            </div>
+
+            <!-- Key Metrics Strip -->
+            <div class="grid grid-cols-3 gap-6 pt-6 border-t border-brand-plum/10 max-w-xl">
+              <div>
+                <p class="font-serif text-3xl font-bold text-brand-plum">0%</p>
+                <p class="text-xs text-brand-muted mt-1" data-i18n="stat1">Double-Booking Conflicts</p>
+              </div>
+              <div>
+                <p class="font-serif text-3xl font-bold text-brand-plum">24/7</p>
+                <p class="text-xs text-brand-muted mt-1" data-i18n="stat2">AI Beauty Concierge</p>
+              </div>
+              <div>
+                <p class="font-serif text-3xl font-bold text-brand-plum">iOS & Android</p>
+                <p class="text-xs text-brand-muted mt-1" data-i18n="stat3">Bilingual EN / AR App</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Hero App Showcase Card -->
+          <div class="lg:col-span-5">
+            <div class="relative mx-auto max-w-sm">
+              <div class="absolute -inset-4 bg-gradient-to-tr from-brand-plum/15 via-brand-rose/20 to-brand-gold/20 rounded-[2.5rem] blur-2xl"></div>
+              <div class="relative bg-white rounded-[2.25rem] p-6 shadow-2xl border border-brand-plum/10 space-y-5">
+                <div class="flex items-center justify-between border-b border-brand-blush pb-4">
+                  <div>
+                    <p class="text-xs text-brand-muted" data-i18n="cardWelcome">Welcome back, Sarah</p>
+                    <h3 class="font-serif text-xl font-bold text-brand-charcoal" data-i18n="cardPrompt">Find your beauty specialist</h3>
+                  </div>
+                  <span class="px-3 py-1 rounded-full bg-brand-blush text-brand-plum text-xs font-bold">Manama, BH</span>
+                </div>
+
+                <!-- Sample Artist Card 1 -->
+                <div class="p-4 rounded-2xl bg-brand-blush/60 border border-brand-plum/10 flex items-center justify-between">
+                  <div class="flex items-center gap-3.5">
+                    <div class="w-12 h-12 rounded-xl bg-brand-plum text-white font-serif font-bold text-lg flex items-center justify-center">LB</div>
+                    <div>
+                      <h4 class="font-bold text-sm text-brand-charcoal">Luma Beauty Studio</h4>
+                      <p class="text-xs text-brand-muted">Bridal & Glam • Adliya • ★ 4.9</p>
+                      <span class="inline-block mt-1 text-[11px] font-semibold text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded-md" data-i18n="slotTag1">In-Salon & Home • Available Today</span>
+                    </div>
+                  </div>
+                  <span class="font-bold text-sm text-brand-plum">BD 18</span>
+                </div>
+
+                <!-- Sample Artist Card 2 -->
+                <div class="p-4 rounded-2xl bg-white border border-brand-plum/10 flex items-center justify-between">
+                  <div class="flex items-center gap-3.5">
+                    <div class="w-12 h-12 rounded-xl bg-brand-rose text-white font-serif font-bold text-lg flex items-center justify-center">NS</div>
+                    <div>
+                      <h4 class="font-bold text-sm text-brand-charcoal">Noor Bridal Artist</h4>
+                      <p class="text-xs text-brand-muted">Freelance MUA • Riffa • ★ 4.8</p>
+                      <span class="inline-block mt-1 text-[11px] font-semibold text-brand-plum bg-brand-blush px-2 py-0.5 rounded-md" data-i18n="slotTag2">Home Service • Verified Portfolio</span>
+                    </div>
+                  </div>
+                  <span class="font-bold text-sm text-brand-plum">BD 25</span>
+                </div>
+
+                <!-- Payment Badges -->
+                <div class="pt-2 flex items-center justify-between text-xs text-brand-muted">
+                  <span data-i18n="instantPay">Instant Checkout:</span>
+                  <div class="flex gap-2 font-semibold text-brand-charcoal">
+                    <span class="px-2.5 py-1 rounded-md bg-gray-100">BenefitPay</span>
+                    <span class="px-2.5 py-1 rounded-md bg-gray-100">Apple Pay</span>
+                    <span class="px-2.5 py-1 rounded-md bg-gray-100">Cards</span>
+                  </div>
+                </div>
+
+                <button onclick="navigateTo('demo')" class="w-full py-3.5 rounded-xl bg-brand-plum text-white text-sm font-semibold hover:bg-brand-plumDark transition" data-i18n="cardBtn">
+                  Test Live Booking Flow
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Why Beauty on Call Section -->
+    <section class="py-20 bg-white">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center max-w-3xl mx-auto mb-16">
+          <span class="text-xs font-bold uppercase tracking-widest text-brand-plum" data-i18n="whyLabel">BUILT FOR THE GCC MARKET</span>
+          <h2 class="font-serif text-3xl sm:text-4xl font-bold text-brand-charcoal mt-2" data-i18n="whyTitle">Eliminating Peak-Season Chaos for Clients & Artists</h2>
+          <p class="text-brand-muted mt-3" data-i18n="whyDesc">Whether preparing for Eid, weddings, or national celebrations, Beauty on Call replaces fragmented DMs with synchronized scheduling and verified portfolios.</p>
+        </div>
+
+        <div class="grid md:grid-cols-3 gap-8">
+          <div class="p-8 rounded-3xl bg-brand-blush/50 border border-brand-plum/10">
+            <div class="w-12 h-12 rounded-2xl bg-brand-plum text-white flex items-center justify-center font-bold text-xl mb-5">01</div>
+            <h3 class="text-xl font-bold text-brand-charcoal mb-2" data-i18n="pillar1Title">Real-Time Peak Slot Engine</h3>
+            <p class="text-sm text-brand-muted leading-relaxed" data-i18n="pillar1Desc">Live calendar synchronization prevents overlapping bookings and long queues during Eid, weddings, and high-demand weekends.</p>
+          </div>
+          <div class="p-8 rounded-3xl bg-brand-blush/50 border border-brand-plum/10">
+            <div class="w-12 h-12 rounded-2xl bg-brand-plum text-white flex items-center justify-center font-bold text-xl mb-5">02</div>
+            <h3 class="text-xl font-bold text-brand-charcoal mb-2" data-i18n="pillar2Title">Freelance Digital Storefronts</h3>
+            <p class="text-sm text-brand-muted leading-relaxed" data-i18n="pillar2Desc">Independent makeup artists showcase verified work galleries, transparent pricing, and home-service coverage without brick-and-mortar overhead.</p>
+          </div>
+          <div class="p-8 rounded-3xl bg-brand-blush/50 border border-brand-plum/10">
+            <div class="w-12 h-12 rounded-2xl bg-brand-plum text-white flex items-center justify-center font-bold text-xl mb-5">03</div>
+            <h3 class="text-xl font-bold text-brand-charcoal mb-2" data-i18n="pillar3Title">24/7 AI Beauty Concierge</h3>
+            <p class="text-sm text-brand-muted leading-relaxed" data-i18n="pillar3Desc">Bilingual smart assistant recommends services, checks slot availability, and answers client inquiries instantly in Arabic and English.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ==================== 2. ABOUT US PAGE ==================== -->
+  <main id="page-about" class="page-section py-20 bg-gradient-to-b from-brand-blush/60 to-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-20">
+      <div class="max-w-3xl">
+        <span class="text-xs font-bold uppercase tracking-widest text-brand-plum" data-i18n="aboutLabel">OUR STORY & MISSION</span>
+        <h1 class="font-serif text-4xl sm:text-5xl font-bold text-brand-charcoal mt-2" data-i18n="aboutTitle">Empowering Bahrain’s Beauty Economy Through Intelligent Technology</h1>
+        <p class="text-lg text-brand-muted mt-4 leading-relaxed" data-i18n="aboutIntro">
+          Founded in Manama, Kingdom of Bahrain, Beauty on Call was created to bridge the gap between beauty seekers, established salons, and talented independent makeup artists across the GCC.
+        </p>
+      </div>
+
+      <!-- Mission, Vision & Strategic Objectives -->
+      <div class="grid md:grid-cols-3 gap-8">
+        <div class="bg-white p-8 rounded-3xl shadow-sm border border-brand-plum/10">
+          <h3 class="font-serif text-2xl font-bold text-brand-plum mb-3" data-i18n="missionTitle">Our Mission</h3>
+          <p class="text-sm text-brand-muted leading-relaxed" data-i18n="missionDesc">To simplify beauty and wellness discovery, scheduling, and payments through a unified, bilingual mobile platform tailored to Gulf hospitality and lifestyle.</p>
+        </div>
+        <div class="bg-white p-8 rounded-3xl shadow-sm border border-brand-plum/10">
+          <h3 class="font-serif text-2xl font-bold text-brand-plum mb-3" data-i18n="visionTitle">Our Vision</h3>
+          <p class="text-sm text-brand-muted leading-relaxed" data-i18n="visionDesc">To become the GCC’s leading on-demand beauty marketplace, enabling every certified freelancer and salon to scale seamlessly without operational bottlenecks.</p>
+        </div>
+        <div class="bg-white p-8 rounded-3xl shadow-sm border border-brand-plum/10">
+          <h3 class="font-serif text-2xl font-bold text-brand-plum mb-3" data-i18n="objTitle">Core Objectives</h3>
+          <ul class="text-sm text-brand-muted space-y-2">
+            <li>• Eliminate peak-season booking clashes</li>
+            <li>• Lower entry barriers for freelance artists</li>
+            <li>• Deliver trusted BenefitPay & Apple Pay checkout</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Founding Team -->
+      <div>
+        <div class="mb-10">
+          <span class="text-xs font-bold uppercase tracking-widest text-brand-plum" data-i18n="teamLabel">LEADERSHIP & FOUNDERS</span>
+          <h2 class="font-serif text-3xl font-bold text-brand-charcoal mt-1" data-i18n="teamTitle">Meet the Team Behind Beauty on Call</h2>
+        </div>
+
+        <div class="grid md:grid-cols-3 gap-8">
+          <!-- Founder 1 -->
+          <div class="bg-white p-8 rounded-3xl border border-brand-plum/10 shadow-sm text-center">
+            <div class="w-20 h-20 rounded-full bg-brand-plum text-white font-serif text-2xl font-bold flex items-center justify-center mx-auto mb-4">SA</div>
+            <h3 class="text-xl font-bold text-brand-charcoal">Sara F. AlShaer</h3>
+            <p class="text-xs font-semibold text-brand-plum uppercase tracking-wider mt-1">Co-Founder & Product Lead</p>
+            <p class="text-sm text-brand-muted mt-3">Leads product strategy, client experience design, and GCC market partnerships with local salons and beauty studios.</p>
+            <a href="https://www.linkedin.com" target="_blank" rel="noopener" class="inline-flex items-center gap-1.5 mt-4 text-xs font-semibold text-brand-plum hover:underline">
+              <span>LinkedIn Profile</span> ↗
+            </a>
+          </div>
+
+          <!-- Founder 2 -->
+          <div class="bg-white p-8 rounded-3xl border border-brand-plum/10 shadow-sm text-center">
+            <div class="w-20 h-20 rounded-full bg-brand-rose text-white font-serif text-2xl font-bold flex items-center justify-center mx-auto mb-4">MK</div>
+            <h3 class="text-xl font-bold text-brand-charcoal">Maryam Y. A. Kareem</h3>
+            <p class="text-xs font-semibold text-brand-plum uppercase tracking-wider mt-1">Co-Founder & Technology Lead</p>
+            <p class="text-sm text-brand-muted mt-3">Architects cross-platform iOS/Android performance, real-time slot synchronization, and regional payment integrations.</p>
+            <a href="https://www.linkedin.com" target="_blank" rel="noopener" class="inline-flex items-center gap-1.5 mt-4 text-xs font-semibold text-brand-plum hover:underline">
+              <span>LinkedIn Profile</span> ↗
+            </a>
+          </div>
+
+          <!-- Founder 3 -->
+          <div class="bg-white p-8 rounded-3xl border border-brand-plum/10 shadow-sm text-center">
+            <div class="w-20 h-20 rounded-full bg-brand-gold text-white font-serif text-2xl font-bold flex items-center justify-center mx-auto mb-4">FA</div>
+            <h3 class="text-xl font-bold text-brand-charcoal">Fatema R. Aldhaheri</h3>
+            <p class="text-xs font-semibold text-brand-plum uppercase tracking-wider mt-1">Co-Founder & Operations Lead</p>
+            <p class="text-sm text-brand-muted mt-3">Oversees freelancer onboarding, quality verification, AI concierge knowledge workflows, and customer success.</p>
+            <a href="https://www.linkedin.com" target="_blank" rel="noopener" class="inline-flex items-center gap-1.5 mt-4 text-xs font-semibold text-brand-plum hover:underline">
+              <span>LinkedIn Profile</span> ↗
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- ==================== 3. SERVICES / SOLUTIONS PAGE ==================== -->
+  <main id="page-services" class="page-section py-20 bg-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-16">
+      <div class="max-w-3xl">
+        <span class="text-xs font-bold uppercase tracking-widest text-brand-plum" data-i18n="srvLabel">SERVICES & SOLUTIONS</span>
+        <h1 class="font-serif text-4xl sm:text-5xl font-bold text-brand-charcoal mt-2" data-i18n="srvTitle">Tailored Solutions for Every Side of the Beauty Industry</h1>
+        <p class="text-lg text-brand-muted mt-4" data-i18n="srvDesc">From last-minute home glam to full-scale salon peak-season management, our ecosystem serves clients, salons, and independent artists.</p>
+      </div>
+
+      <div class="grid lg:grid-cols-2 gap-8">
+        <!-- Solution 1 -->
+        <div class="p-8 rounded-3xl bg-brand-blush/50 border border-brand-plum/10 space-y-4">
+          <span class="px-3 py-1 rounded-full bg-brand-plum text-white text-xs font-semibold">For Clients</span>
+          <h3 class="font-serif text-2xl font-bold text-brand-charcoal">In-Salon & At-Home On-Demand Booking</h3>
+          <p class="text-sm text-brand-muted leading-relaxed">Browse verified makeup artists, hair stylists, and nail specialists by governorate, price, and availability. Book an in-salon chair or request doorstep service with pin-drop location sharing.</p>
+          <ul class="text-sm text-brand-charcoal space-y-1.5 pt-2 font-medium">
+            <li>✓ Instant confirmation without waiting for DM replies</li>
+            <li>✓ Free rescheduling up to 24 hours before your visit</li>
+            <li>✓ Verified client reviews and transparent BHD pricing</li>
+          </ul>
+        </div>
+
+        <!-- Solution 2 -->
+        <div class="p-8 rounded-3xl bg-brand-blush/50 border border-brand-plum/10 space-y-4">
+          <span class="px-3 py-1 rounded-full bg-brand-gold text-white text-xs font-semibold">For Freelance Artists</span>
+          <h3 class="font-serif text-2xl font-bold text-brand-charcoal">Digital Portfolio & Independent Studio</h3>
+          <p class="text-sm text-brand-muted leading-relaxed">Launch a professional beauty business without renting a costly physical studio. Showcase high-resolution lookbooks, set custom travel zones, and manage bookings in one unified app.</p>
+          <ul class="text-sm text-brand-charcoal space-y-1.5 pt-2 font-medium">
+            <li>✓ Dedicated lookbook gallery linked to bookable services</li>
+            <li>✓ Automated earnings wallet & payout tracking</li>
+            <li>✓ In-app client messaging with inspiration photo sharing</li>
+          </ul>
+        </div>
+
+        <!-- Solution 3 -->
+        <div class="p-8 rounded-3xl bg-brand-blush/50 border border-brand-plum/10 space-y-4">
+          <span class="px-3 py-1 rounded-full bg-brand-charcoal text-white text-xs font-semibold">For Beauty Salons</span>
+          <h3 class="font-serif text-2xl font-bold text-brand-charcoal">Peak-Season Queue & Slot Automation</h3>
+          <p class="text-sm text-brand-muted leading-relaxed">Eliminate Eid, wedding, and holiday bottlenecks with smart buffer intervals, staff shift rosters, and real-time slot locking across branches.</p>
+          <ul class="text-sm text-brand-charcoal space-y-1.5 pt-2 font-medium">
+            <li>✓ Zero overlapping appointments during peak demand</li>
+            <li>✓ Automated SMS and in-app reminders to reduce no-shows</li>
+            <li>✓ Real-time revenue and commission reporting</li>
+          </ul>
+        </div>
+
+        <!-- Solution 4 -->
+        <div class="p-8 rounded-3xl bg-brand-blush/50 border border-brand-plum/10 space-y-4">
+          <span class="px-3 py-1 rounded-full bg-brand-rose text-white text-xs font-semibold">AI-Powered</span>
+          <h3 class="font-serif text-2xl font-bold text-brand-charcoal">24/7 Smart Beauty Assistant</h3>
+          <p class="text-sm text-brand-muted leading-relaxed">Our conversational AI concierge helps clients find nearest specialists, recommends treatments based on occasion, and handles FAQs around the clock.</p>
+          <ul class="text-sm text-brand-charcoal space-y-1.5 pt-2 font-medium">
+            <li>✓ Instant location-based artist & salon matching</li>
+            <li>✓ Personalized beauty and pre-event care tips</li>
+            <li>✓ Seamless handoff to instant slot checkout</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- ==================== 4. PRODUCT FEATURES PAGE (COMMERCIAL ONLY) ==================== -->
+  <main id="page-features" class="page-section py-20 bg-gradient-to-b from-white to-brand-blush/50">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-16">
+      <div class="max-w-3xl">
+        <span class="text-xs font-bold uppercase tracking-widest text-brand-plum">PLATFORM CAPABILITIES</span>
+        <h1 class="font-serif text-4xl sm:text-5xl font-bold text-brand-charcoal mt-2">Engineered for Speed, Trust & Regional Fit</h1>
+        <p class="text-lg text-brand-muted mt-4">Every feature in Beauty on Call is purpose-built to outperform generic global booking tools in Bahrain and the GCC.</p>
+      </div>
+
+      <!-- Feature Grid -->
+      <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+        <div class="bg-white p-6 rounded-2xl border border-brand-plum/10 shadow-xs">
+          <h4 class="font-bold text-brand-charcoal mb-2">Native Bilingual UX</h4>
+          <p class="text-xs text-brand-muted leading-relaxed">Full right-to-left Arabic and English interface switching across menus, bookings, and alerts.</p>
+        </div>
+        <div class="bg-white p-6 rounded-2xl border border-brand-plum/10 shadow-xs">
+          <h4 class="font-bold text-brand-charcoal mb-2">GCC Payment Suite</h4>
+          <p class="text-xs text-brand-muted leading-relaxed">Native support for BenefitPay, Apple Pay, Google Pay, and local debit/credit cards.</p>
+        </div>
+        <div class="bg-white p-6 rounded-2xl border border-brand-plum/10 shadow-xs">
+          <h4 class="font-bold text-brand-charcoal mb-2">Verified Identity & OTP</h4>
+          <p class="text-xs text-brand-muted leading-relaxed">Bahrain (+973) mobile OTP verification and provider credential badges ensure safe home visits.</p>
+        </div>
+        <div class="bg-white p-6 rounded-2xl border border-brand-plum/10 shadow-xs">
+          <h4 class="font-bold text-brand-charcoal mb-2">Cross-Platform Fluidity</h4>
+          <p class="text-xs text-brand-muted leading-relaxed">60/120fps native performance on both iOS and Android devices with real-time cloud sync.</p>
+        </div>
+      </div>
+
+      <!-- Commercial Competitive Advantage Comparison -->
+      <div class="bg-white rounded-3xl border border-brand-plum/10 shadow-sm overflow-hidden">
+        <div class="p-8 border-b border-brand-blush">
+          <h2 class="font-serif text-2xl sm:text-3xl font-bold text-brand-charcoal">Why Beauty on Call Wins in the GCC</h2>
+          <p class="text-sm text-brand-muted mt-1">Comparing our unified ecosystem against traditional social media booking and legacy salon tools.</p>
+        </div>
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse text-sm">
+            <thead>
+              <tr class="bg-brand-blush/70 text-brand-charcoal">
+                <th class="py-4 px-6 font-bold">Capability</th>
+                <th class="py-4 px-6 font-bold text-brand-plum">Beauty on Call</th>
+                <th class="py-4 px-6 font-semibold text-brand-muted">Global Salon Apps</th>
+                <th class="py-4 px-6 font-semibold text-brand-muted">Instagram / WhatsApp</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-brand-blush">
+              <tr>
+                <td class="py-4 px-6 font-medium">Real-Time Peak Slot Locking</td>
+                <td class="py-4 px-6 text-emerald-700 font-bold">✓ Automated</td>
+                <td class="py-4 px-6 text-gray-600">✓ Basic</td>
+                <td class="py-4 px-6 text-rose-600">✕ Manual / Prone to Clash</td>
+              </tr>
+              <tr>
+                <td class="py-4 px-6 font-medium">Independent Freelancer Portfolios</td>
+                <td class="py-4 px-6 text-emerald-700 font-bold">✓ Built-In Lookbooks</td>
+                <td class="py-4 px-6 text-rose-600">✕ Salon-Only Focus</td>
+                <td class="py-4 px-6 text-amber-600">~ Unstructured Feed</td>
+              </tr>
+              <tr>
+                <td class="py-4 px-6 font-medium">In-Salon + Home Service Routing</td>
+                <td class="py-4 px-6 text-emerald-700 font-bold">✓ Dual Mode + Map Pin</td>
+                <td class="py-4 px-6 text-rose-600">✕ Mostly In-Store</td>
+                <td class="py-4 px-6 text-amber-600">~ Manual Pin Sharing</td>
+              </tr>
+              <tr>
+                <td class="py-4 px-6 font-medium">BenefitPay & GCC Localization</td>
+                <td class="py-4 px-6 text-emerald-700 font-bold">✓ Native Arabic + BenefitPay</td>
+                <td class="py-4 px-6 text-rose-600">✕ Often English / US Cards</td>
+                <td class="py-4 px-6 text-amber-600">~ Manual Link Transfers</td>
+              </tr>
+              <tr>
+                <td class="py-4 px-6 font-medium">24/7 AI Beauty Concierge</td>
+                <td class="py-4 px-6 text-emerald-700 font-bold">✓ Instant Recommendations</td>
+                <td class="py-4 px-6 text-rose-600">✕ None</td>
+                <td class="py-4 px-6 text-rose-600">✕ Delayed Human Replies</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- ==================== 5. INTERACTIVE DEMO PAGE (MANDATORY) ==================== -->
+  <main id="page-demo" class="page-section py-16 bg-brand-blush/50">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-2xl mx-auto mb-12">
+        <span class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-emerald-100 text-emerald-800 text-xs font-bold">
+          <span class="w-2 h-2 rounded-full bg-emerald-600 animate-ping"></span>
+          LIVE INTERACTIVE PRODUCT SIMULATOR
+        </span>
+        <h1 class="font-serif text-4xl font-bold text-brand-charcoal mt-3">Experience Beauty on Call</h1>
+        <p class="text-sm text-brand-muted mt-2">Interact directly with our mobile app prototype below: explore artists, switch between Home & In-Salon service, chat with the AI Beauty Assistant, and complete a simulated BenefitPay booking.</p>
+      </div>
+
+      <div class="grid lg:grid-cols-12 gap-10 items-start">
+        <!-- Left Instructions / Walkthrough Guide -->
+        <div class="lg:col-span-5 space-y-6">
+          <div class="bg-white p-6 rounded-3xl border border-brand-plum/10 shadow-xs space-y-4">
+            <h3 class="font-serif text-2xl font-bold text-brand-charcoal">Interactive Demo Guide</h3>
+            <div class="space-y-3 text-sm text-brand-muted">
+              <div class="flex gap-3">
+                <span class="w-6 h-6 rounded-full bg-brand-plum text-white text-xs font-bold flex items-center justify-center shrink-0">1</span>
+                <p><strong class="text-brand-charcoal">Explore & Filter:</strong> Browse verified salons and freelance artists in Manama, Adliya, and Juffair.</p>
+              </div>
+              <div class="flex gap-3">
+                <span class="w-6 h-6 rounded-full bg-brand-plum text-white text-xs font-bold flex items-center justify-center shrink-0">2</span>
+                <p><strong class="text-brand-charcoal">Choose Mode & Slot:</strong> Toggle between <em>In-Salon</em> and <em>Home Service</em> and pick a real-time available slot.</p>
+              </div>
+              <div class="flex gap-3">
+                <span class="w-6 h-6 rounded-full bg-brand-plum text-white text-xs font-bold flex items-center justify-center shrink-0">3</span>
+                <p><strong class="text-brand-charcoal">Ask the AI Assistant:</strong> Switch to the <em>AI Assistant</em> tab inside the phone to test instant beauty recommendations.</p>
+              </div>
+              <div class="flex gap-3">
+                <span class="w-6 h-6 rounded-full bg-brand-plum text-white text-xs font-bold flex items-center justify-center shrink-0">4</span>
+                <p><strong class="text-brand-charcoal">Instant Checkout:</strong> Complete your reservation with BenefitPay or Apple Pay and receive an instant digital pass.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="bg-brand-plum text-white p-6 rounded-3xl shadow-md space-y-3">
+            <h4 class="font-bold text-base">Investor & Partner Preview</h4>
+            <p class="text-xs text-white/85 leading-relaxed">Want a full walkthrough of the Provider Dashboard, Earnings Wallet, and Salon Peak-Calendar Admin Portal? Reach out to our founding team for a live partner demo.</p>
+            <button onclick="navigateTo('contact')" class="px-5 py-2.5 rounded-full bg-white text-brand-plum text-xs font-bold hover:bg-brand-blush transition">
+              Request Partner Walkthrough →
+            </button>
+          </div>
+        </div>
+
+        <!-- Right Interactive Mobile Simulator -->
+        <div class="lg:col-span-7 flex justify-center">
+          <div class="w-full max-w-[390px] bg-brand-cream rounded-[3rem] border-[10px] border-brand-charcoal shadow-2xl overflow-hidden flex flex-col h-[720px]">
+            <!-- Phone Status Bar -->
+            <div class="bg-brand-blush px-6 pt-3 pb-2 flex items-center justify-between text-[11px] font-bold text-brand-charcoal">
+              <span>9:41</span>
+              <span class="text-brand-plum font-serif text-sm">Beauty On Call</span>
+              <span>5G • 100%</span>
+            </div>
+
+            <!-- Phone Screen Content Area -->
+            <div class="flex-1 overflow-y-auto p-4 space-y-4" id="simScreen">
+              <!-- TAB 1: EXPLORE -->
+              <div id="sim-tab-explore" class="space-y-4">
+                <div>
+                  <h2 class="font-serif text-2xl font-bold text-brand-charcoal">Find your perfect match.</h2>
+                  <p class="text-xs text-brand-muted">Real-time slots in Bahrain</p>
+                </div>
+
+                <!-- Category Filter Pills -->
+                <div class="flex gap-2 overflow-x-auto pb-1 text-xs font-semibold">
+                  <button onclick="filterSim('all')" class="sim-cat-btn px-3.5 py-1.5 rounded-full bg-brand-plum text-white" data-cat="all">All</button>
+                  <button onclick="filterSim('Makeup')" class="sim-cat-btn px-3.5 py-1.5 rounded-full bg-white border border-brand-plum/15 text-brand-charcoal" data-cat="Makeup">Makeup</button>
+                  <button onclick="filterSim('Hair')" class="sim-cat-btn px-3.5 py-1.5 rounded-full bg-white border border-brand-plum/15 text-brand-charcoal" data-cat="Hair">Hair</button>
+                  <button onclick="filterSim('Nails')" class="sim-cat-btn px-3.5 py-1.5 rounded-full bg-white border border-brand-plum/15 text-brand-charcoal" data-cat="Nails">Nails</button>
+                </div>
+
+                <!-- Dynamic Provider List -->
+                <div id="simProviderList" class="space-y-3"></div>
+              </div>
+
+              <!-- TAB 2: BOOKING FLOW -->
+              <div id="sim-tab-book" class="hidden space-y-4">
+                <button onclick="switchSimTab('explore')" class="text-xs font-bold text-brand-plum flex items-center gap-1">← Back to Explore</button>
+                <div class="bg-white p-4 rounded-2xl border border-brand-plum/10">
+                  <span id="bookBadge" class="text-[10px] font-bold uppercase px-2 py-0.5 rounded bg-brand-blush text-brand-plum">Studio & Home</span>
+                  <h3 id="bookProviderName" class="font-serif text-xl font-bold text-brand-charcoal mt-1">Luma Beauty</h3>
+                  <p id="bookServiceInfo" class="text-xs text-brand-muted">Signature Blowout & Styling • 60 min</p>
+                  <p id="bookPriceDisplay" class="text-base font-bold text-brand-plum mt-2">BD 18.000</p>
+                </div>
+
+                <!-- Location Mode Toggle -->
+                <div>
+                  <label class="text-xs font-bold text-brand-charcoal block mb-1.5">Service Location</label>
+                  <div class="grid grid-cols-2 gap-2 text-xs font-semibold">
+                    <button id="modeSalonBtn" onclick="setServiceMode('In-Salon')" class="py-2.5 rounded-xl bg-brand-plum text-white">In-Salon Visit</button>
+                    <button id="modeHomeBtn" onclick="setServiceMode('Home Service')" class="py-2.5 rounded-xl bg-white border border-brand-plum/20 text-brand-charcoal">At-Home Service</button>
+                  </div>
+                  <input id="homeAddressInput" type="text" placeholder="Enter Block, Road, Area (e.g., Riffa)" class="hidden mt-2 w-full px-3 py-2 text-xs rounded-xl border border-brand-plum/20 bg-white focus:outline-none focus:border-brand-plum" />
+                </div>
+
+                <!-- Time Slot Picker -->
+                <div>
+                  <label class="text-xs font-bold text-brand-charcoal block mb-1.5">Available Real-Time Slots (Today)</label>
+                  <div class="grid grid-cols-3 gap-2 text-xs font-semibold" id="slotButtons">
+                    <button onclick="selectSlot(this, '12:30 PM')" class="slot-btn py-2 rounded-xl bg-white border border-brand-plum/20">12:30 PM</button>
+                    <button onclick="selectSlot(this, '2:30 PM')" class="slot-btn py-2 rounded-xl bg-brand-plum text-white">2:30 PM</button>
+                    <button onclick="selectSlot(this, '5:00 PM')" class="slot-btn py-2 rounded-xl bg-white border border-brand-plum/20">5:00 PM</button>
+                  </div>
+                </div>
+
+                <!-- Payment Method -->
+                <div>
+                  <label class="text-xs font-bold text-brand-charcoal block mb-1.5">Payment Method</label>
+                  <select id="simPayMethod" class="w-full px-3 py-2.5 text-xs font-semibold rounded-xl border border-brand-plum/20 bg-white">
+                    <option value="BenefitPay">BenefitPay (Instant Local Transfer)</option>
+                    <option value="Apple Pay">Apple Pay</option>
+                    <option value="Credit / Debit Card">Credit / Debit Card</option>
+                  </select>
+                </div>
+
+                <button onclick="confirmSimBooking()" class="w-full py-3.5 rounded-xl bg-brand-plum text-white text-xs font-bold shadow-md hover:bg-brand-plumDark transition">
+                  Confirm & Pay Now
+                </button>
+              </div>
+
+              <!-- TAB 3: AI BEAUTY ASSISTANT -->
+              <div id="sim-tab-ai" class="hidden flex flex-col h-full justify-between space-y-3">
+                <div>
+                  <h3 class="font-serif text-xl font-bold text-brand-charcoal">AI Beauty Concierge</h3>
+                  <p class="text-[11px] text-brand-muted">24/7 Instant Style & Salon Guidance</p>
+                </div>
+
+                <div id="aiChatBox" class="flex-1 bg-white rounded-2xl p-3 border border-brand-plum/10 space-y-2.5 overflow-y-auto text-xs max-h-[360px]">
+                  <div class="bg-brand-blush text-brand-charcoal p-3 rounded-2xl rounded-tl-none">
+                    Marhaba! ✨ I’m your Beauty on Call AI assistant. Ask me for bridal makeup artists, nearest nail studios, or Eid slot availability!
+                  </div>
+                </div>
+
+                <div class="space-y-2">
+                  <div class="flex flex-wrap gap-1.5 text-[10px]">
+                    <button onclick="sendQuickAi('Nearest nail artist in Juffair?')" class="px-2.5 py-1 rounded-full bg-white border border-brand-plum/20 text-brand-plum font-semibold">Nearest nail artist?</button>
+                    <button onclick="sendQuickAi('Bridal makeup home service?')" class="px-2.5 py-1 rounded-full bg-white border border-brand-plum/20 text-brand-plum font-semibold">Bridal home makeup?</button>
+                  </div>
+                  <div class="flex gap-2">
+                    <input id="aiInput" type="text" placeholder="Ask beauty assistant..." class="flex-1 px-3 py-2 text-xs rounded-xl border border-brand-plum/20 bg-white focus:outline-none" />
+                    <button onclick="sendAiMessage()" class="px-4 py-2 rounded-xl bg-brand-plum text-white text-xs font-bold">Send</button>
+                  </div>
+                </div>
+              </div>
+
+              <!-- TAB 4: CONFIRMED BOOKING PASS -->
+              <div id="sim-tab-bookings" class="hidden space-y-4">
+                <h3 class="font-serif text-2xl font-bold text-brand-charcoal">My Beauty Diary</h3>
+                <div id="confirmedPassCard" class="bg-white p-5 rounded-2xl border border-brand-plum/15 shadow-sm space-y-3">
+                  <div class="flex items-center justify-between">
+                    <span class="px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800 text-[10px] font-bold">CONFIRMED ✓</span>
+                    <span id="passRef" class="text-[11px] font-mono text-brand-muted">#BOC-8492</span>
+                  </div>
+                  <div>
+                    <h4 id="passProvider" class="font-bold text-base text-brand-charcoal">Luma Beauty Studio</h4>
+                    <p id="passDetails" class="text-xs text-brand-muted">Signature Blowout • In-Salon • 2:30 PM</p>
+                  </div>
+                  <div class="pt-2 border-t border-brand-blush flex items-center justify-between text-xs">
+                    <span id="passPayment" class="font-semibold text-brand-charcoal">Paid via BenefitPay</span>
+                    <span id="passAmount" class="font-bold text-brand-plum">BD 18.000</span>
+                  </div>
+                </div>
+                <button onclick="switchSimTab('explore')" class="w-full py-3 rounded-xl border border-brand-plum text-brand-plum text-xs font-bold hover:bg-brand-blush">
+                  + Book Another Appointment
+                </button>
+              </div>
+            </div>
+
+            <!-- Phone Bottom Navigation Bar -->
+            <div class="bg-white border-t border-brand-plum/10 px-4 py-2.5 grid grid-cols-3 text-center text-[11px] font-semibold">
+              <button onclick="switchSimTab('explore')" class="text-brand-plum flex flex-col items-center gap-0.5">
+                <span>Explore</span>
+              </button>
+              <button onclick="switchSimTab('ai')" class="text-brand-charcoal hover:text-brand-plum flex flex-col items-center gap-0.5">
+                <span>AI Concierge</span>
+              </button>
+              <button onclick="switchSimTab('bookings')" class="text-brand-charcoal hover:text-brand-plum flex flex-col items-center gap-0.5">
+                <span>My Bookings</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- ==================== 6. CONTACT US PAGE ==================== -->
+  <main id="page-contact" class="page-section py-20 bg-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid lg:grid-cols-12 gap-12">
+        <!-- Left Contact Details & LinkedIn Links -->
+        <div class="lg:col-span-5 space-y-8">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-widest text-brand-plum">GET IN TOUCH</span>
+            <h1 class="font-serif text-4xl font-bold text-brand-charcoal mt-2">Partner, Invest, or Join Beauty on Call</h1>
+            <p class="text-sm text-brand-muted mt-3 leading-relaxed">
+              Whether you are a beauty salon, an independent makeup artist in the GCC, or an investor interested in beauty-tech innovation, our team would love to connect.
+            </p>
+          </div>
+
+          <div class="space-y-4 text-sm">
+            <div class="p-4 rounded-2xl bg-brand-blush/60 border border-brand-plum/10">
+              <p class="text-xs text-brand-muted">Official Domain Email</p>
+              <a href="mailto:info@beautyoncall.bh" class="font-bold text-brand-plum text-base hover:underline">info@beautyoncall.bh</a>
+            </div>
+            <div class="p-4 rounded-2xl bg-brand-blush/60 border border-brand-plum/10">
+              <p class="text-xs text-brand-muted">Headquarters</p>
+              <p class="font-semibold text-brand-charcoal">Manama, Kingdom of Bahrain (GCC Operations)</p>
+            </div>
+          </div>
+
+          <!-- Founding Team LinkedIn Profiles -->
+          <div class="space-y-3">
+            <h3 class="text-xs font-bold uppercase tracking-wider text-brand-muted">Connect with Founders on LinkedIn</h3>
+            <div class="space-y-2.5 text-sm">
+              <a href="https://www.linkedin.com" target="_blank" rel="noopener" class="flex items-center justify-between p-3.5 rounded-xl border border-brand-plum/15 hover:bg-brand-blush/50 transition">
+                <span class="font-semibold text-brand-charcoal">Sara F. AlShaer — Co-Founder</span>
+                <span class="text-brand-plum font-bold text-xs">LinkedIn ↗</span>
+              </a>
+              <a href="https://www.linkedin.com" target="_blank" rel="noopener" class="flex items-center justify-between p-3.5 rounded-xl border border-brand-plum/15 hover:bg-brand-blush/50 transition">
+                <span class="font-semibold text-brand-charcoal">Maryam Y. A. Kareem — Co-Founder</span>
+                <span class="text-brand-plum font-bold text-xs">LinkedIn ↗</span>
+              </a>
+              <a href="https://www.linkedin.com" target="_blank" rel="noopener" class="flex items-center justify-between p-3.5 rounded-xl border border-brand-plum/15 hover:bg-brand-blush/50 transition">
+                <span class="font-semibold text-brand-charcoal">Fatema R. Aldhaheri — Co-Founder</span>
+                <span class="text-brand-plum font-bold text-xs">LinkedIn ↗</span>
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Contact Form -->
+        <div class="lg:col-span-7">
+          <form onsubmit="handleContactSubmit(event)" class="bg-brand-blush/40 p-8 sm:p-10 rounded-3xl border border-brand-plum/10 space-y-5">
+            <h2 class="font-serif text-2xl font-bold text-brand-charcoal">Send Us a Message</h2>
+            <div class="grid sm:grid-cols-2 gap-4">
+              <div>
+                <label class="block text-xs font-bold text-brand-charcoal mb-1.5">Full Name</label>
+                <input type="text" required placeholder="Your name" class="w-full px-4 py-3 rounded-xl bg-white border border-brand-plum/15 text-sm focus:outline-none focus:border-brand-plum" />
+              </div>
+              <div>
+                <label class="block text-xs font-bold text-brand-charcoal mb-1.5">Email Address</label>
+                <input type="email" required placeholder="you@company.com" class="w-full px-4 py-3 rounded-xl bg-white border border-brand-plum/15 text-sm focus:outline-none focus:border-brand-plum" />
+              </div>
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-brand-charcoal mb-1.5">Inquiry Type</label>
+              <select class="w-full px-4 py-3 rounded-xl bg-white border border-brand-plum/15 text-sm focus:outline-none focus:border-brand-plum">
+                <option>Salon / Makeup Artist Onboarding</option>
+                <option>Investor & Strategic Partnership</option>
+                <option>Client Support & General Inquiry</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-brand-charcoal mb-1.5">Message</label>
+              <textarea rows="4" required placeholder="Tell us how we can collaborate..." class="w-full px-4 py-3 rounded-xl bg-white border border-brand-plum/15 text-sm focus:outline-none focus:border-brand-plum"></textarea>
+            </div>
+            <button type="submit" class="px-8 py-3.5 rounded-full bg-brand-plum text-white font-semibold text-sm shadow-md hover:bg-brand-plumDark transition">
+              Send Inquiry
+            </button>
+            <p id="contactFeedback" class="hidden text-sm font-semibold text-emerald-700 pt-2">
+              ✓ Thank you! Your message has been routed to info@beautyoncall.bh. Our team will respond shortly.
+            </p>
+          </form>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer class="bg-brand-charcoal text-white/80 py-12 mt-12">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row items-center justify-between gap-6">
+      <div>
+        <span class="font-serif text-2xl font-bold text-white">Beauty on Call</span>
+        <p class="text-xs text-white/60 mt-1">GCC On-Demand Beauty Salon & Freelance Makeup Booking Platform • Manama, Bahrain</p>
+      </div>
+      <div class="flex flex-wrap gap-6 text-xs font-medium">
+        <button onclick="navigateTo('home')" class="hover:text-white">Home</button>
+        <button onclick="navigateTo('about')" class="hover:text-white">About Us</button>
+        <button onclick="navigateTo('services')" class="hover:text-white">Services</button>
+        <button onclick="navigateTo('features')" class="hover:text-white">Features</button>
+        <button onclick="navigateTo('demo')" class="hover:text-white">Live Demo</button>
+        <button onclick="navigateTo('contact')" class="hover:text-white">Contact</button>
+      </div>
+      <p class="text-xs text-white/50">© 2026 Beauty on Call. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <!-- Interactive JavaScript -->
+  <script>
+    // SPA Navigation
+    function navigateTo(pageId) {
+      document.querySelectorAll('.page-section').forEach(sec => sec.classList.remove('active'));
+      const target = document.getElementById('page-' + pageId);
+      if (target) target.classList.add('active');
+
+      document.querySelectorAll('.nav-link').forEach(btn => {
+        btn.classList.remove('text-brand-plum', 'font-semibold');
+        if (btn.dataset.nav === pageId) {
+          btn.classList.add('text-brand-plum', 'font-semibold');
+        }
+      });
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function toggleMobileMenu() {
+      document.getElementById('mobileMenu').classList.toggle('hidden');
+    }
+
+    // Bilingual EN / AR Translation Engine
+    let currentLang = 'en';
+    const translations = {
+      en: {
+        brandTag: "GCC Beauty Tech",
+        navHome: "Home",
+        navAbout: "About Us",
+        navServices: "Services & Solutions",
+        navFeatures: "Product Features",
+        navDemo: "Interactive Demo",
+        navContact: "Contact Us",
+        navCta: "Try Live App",
+        heroBadge: "Bahrain & GCC's All-in-One Beauty Booking Ecosystem",
+        heroTitle: "Luxury Salon & Home Beauty Services, Booked in Seconds.",
+        heroSubtitle: "No more endless WhatsApp threads, overlapping peak-season schedules, or long waiting queues. Beauty on Call connects clients with top-rated salons and certified freelance makeup artists in real time.",
+        heroPrimaryBtn: "Launch Interactive Demo",
+        heroSecondaryBtn: "Explore Solutions",
+        stat1: "Double-Booking Conflicts",
+        stat2: "AI Beauty Concierge",
+        stat3: "Bilingual EN / AR App",
+        cardWelcome: "Welcome back, Sarah",
+        cardPrompt: "Find your beauty specialist",
+        slotTag1: "In-Salon & Home • Available Today",
+        slotTag2: "Home Service • Verified Portfolio",
+        instantPay: "Instant Checkout:",
+        cardBtn: "Test Live Booking Flow",
+        whyLabel: "BUILT FOR THE GCC MARKET",
+        whyTitle: "Eliminating Peak-Season Chaos for Clients & Artists",
+        whyDesc: "Whether preparing for Eid, weddings, or national celebrations, Beauty on Call replaces fragmented DMs with synchronized scheduling and verified portfolios.",
+        pillar1Title: "Real-Time Peak Slot Engine",
+        pillar1Desc: "Live calendar synchronization prevents overlapping bookings and long queues during Eid, weddings, and high-demand weekends.",
+        pillar2Title: "Freelance Digital Storefronts",
+        pillar2Desc: "Independent makeup artists showcase verified work galleries, transparent pricing, and home-service coverage without brick-and-mortar overhead.",
+        pillar3Title: "24/7 AI Beauty Concierge",
+        pillar3Desc: "Bilingual smart assistant recommends services, checks slot availability, and answers client inquiries instantly in Arabic and English.",
+        aboutLabel: "OUR STORY & MISSION",
+        aboutTitle: "Empowering Bahrain’s Beauty Economy Through Intelligent Technology",
+        aboutIntro: "Founded in Manama, Kingdom of Bahrain, Beauty on Call was created to bridge the gap between beauty seekers, established salons, and talented independent makeup artists across the GCC.",
+        missionTitle: "Our Mission",
+        missionDesc: "To simplify beauty and wellness discovery, scheduling, and payments through a unified, bilingual mobile platform tailored to Gulf hospitality and lifestyle.",
+        visionTitle: "Our Vision",
+        visionDesc: "To become the GCC’s leading on-demand beauty marketplace, enabling every certified freelancer and salon to scale seamlessly without operational bottlenecks.",
+        objTitle: "Core Objectives",
+        teamLabel: "LEADERSHIP & FOUNDERS",
+        teamTitle: "Meet the Team Behind Beauty on Call",
+        srvLabel: "SERVICES & SOLUTIONS",
+        srvTitle: "Tailored Solutions for Every Side of the Beauty Industry",
+        srvDesc: "From last-minute home glam to full-scale salon peak-season management, our ecosystem serves clients, salons, and independent artists."
+      },
+      ar: {
+        brandTag: "تقنيات التجميل في الخليج",
+        navHome: "الرئيسية",
+        navAbout: "من نحن",
+        navServices: "الخدمات والحلول",
+        navFeatures: "مميزات المنصة",
+        navDemo: "التجربة التفاعلية",
+        navContact: "تواصل معنا",
+        navCta: "جرّب التطبيق",
+        heroBadge: "منظومة حجز خدمات التجميل والصالونات المتكاملة في البحرين والخليج",
+        heroTitle: "خدمات الصالونات والتجميل المنزلي الفاخرة، تُحجز في ثوانٍ.",
+        heroSubtitle: "وداعاً لمحادثات واتساب الطويلة وتضارب المواعيد في المواسم المزدحمة. يربط تطبيق Beauty on Call العملاء بأفضل الصالونات وخبيرات التجميل المعتمدات بجدولة فورية.",
+        heroPrimaryBtn: "ابدأ التجربة التفاعلية",
+        heroSecondaryBtn: "استكشف الحلول",
+        stat1: "تضارب في المواعيد",
+        stat2: "مساعد تجميل ذكي",
+        stat3: "يدعم العربية والإنجليزية",
+        cardWelcome: "أهلاً بعودتك، سارة",
+        cardPrompt: "ابحثي عن خبيرة التجميل المناسبة",
+        slotTag1: "في الصالون والمنزل • متاح اليوم",
+        slotTag2: "خدمة منزلية • ملف أعمال موثق",
+        instantPay: "دفع إلكتروني فوري:",
+        cardBtn: "تجربة خطوات الحجز المباشر",
+        whyLabel: "مصمم خصيصاً للسوق الخليجي",
+        whyTitle: "نُنهي ازدحام المواسم للعملاء وخبيرات التجميل",
+        whyDesc: "سواء في الأعياد أو الأعراس أو المناسبات الوطنية، يستبدل Beauty on Call الرسائل المتفرقة بتقويم ذكي وملفات أعمال رقمية متكاملة.",
+        pillar1Title: "محرك المواعيد الفوري لأوقات الذروة",
+        pillar1Desc: "مزامنة لحظية تمنع تداخل الحجوزات وطوابير الانتظار الطويلة خلال الأعياد ومواسم الأعراس.",
+        pillar2Title: "منصات رقمية لخبيرات التجميل المستقلات",
+        pillar2Desc: "عرض احترافي للأعمال والأسعار ومناطق الخدمة المنزلية دون الحاجة لتكاليف استوديو فعلي.",
+        pillar3Title: "مساعد تجميل ذكي على مدار الساعة",
+        pillar3Desc: "مساعد ثنائي اللغة يقترح الخدمات، ويتحقق من المواعيد المتاحة، ويجيب عن استفسارات العملاء فوراً.",
+        aboutLabel: "قصتنا ورسالتنا",
+        aboutTitle: "تمكين قطاع التجميل في البحرين عبر التقنية الذكية",
+        aboutIntro: "انطلقت Beauty on Call من المنامة في مملكة البحرين لربط الباحثات عن الجمال بالصالونات الرائدة وخبيرات التجميل المستقلات في دول مجلس التعاون الخليجي.",
+        missionTitle: "رسالتنا",
+        missionDesc: "تسهيل اكتشاف وحجز ودفع خدمات التجميل والعناية عبر منصة موحدة ثنائية اللغة تناسب أسلوب الحياة الخليجي.",
+        visionTitle: "رؤيتنا",
+        visionDesc: "أن نكون المنصة الرائدة لخدمات التجميل عند الطلب في الخليج، وتمكين كل خبيرة تجميل وصالون من النمو دون عوائق تشغيلية.",
+        objTitle: "أهدافنا الأساسية",
+        teamLabel: "فريق التأسيس",
+        teamTitle: "تعرّف على مؤسسي Beauty on Call",
+        srvLabel: "الخدمات والحلول",
+        srvTitle: "حلول مصممة لكل أطراف قطاع التجميل",
+        srvDesc: "من خدمات التجميل المنزلية السريعة إلى إدارة مواسم الذروة للصالونات، نخدم العملاء والصالونات والمستقلات."
+      }
+    };
+
+    function toggleLanguage() {
+      currentLang = currentLang === 'en' ? 'ar' : 'en';
+      document.documentElement.lang = currentLang;
+      document.documentElement.dir = currentLang === 'ar' ? 'rtl' : 'ltr';
+      document.getElementById('langBtn').textContent = currentLang === 'en' ? 'العربية' : 'English';
+
+      document.querySelectorAll('[data-i18n]').forEach(el => {
+        const key = el.getAttribute('data-i18n');
+        if (translations[currentLang][key]) {
+          el.textContent = translations[currentLang][key];
+        }
+      });
+    }
+
+    // Interactive Mobile Simulator Data & Logic
+    const simProviders = [
+      { id: 1, name: "Luma Beauty Studio", category: "Hair", area: "Adliya", service: "Signature Blowout & Styling", price: "BD 18.000", rating: "4.9 (128)", mode: "Studio & Home" },
+      { id: 2, name: "Noor Bridal Studio", category: "Makeup", area: "Riffa", service: "Soft Glam & Bridal Makeup", price: "BD 25.000", rating: "4.8 (96)", mode: "Freelance Home" },
+      { id: 3, name: "Amal Nails Atelier", category: "Nails", area: "Juffair", service: "Gel Manicure & Nail Art", price: "BD 12.000", rating: "4.9 (74)", mode: "Studio & Home" }
+    ];
+
+    let selectedProvider = simProviders[0];
+    let selectedMode = "In-Salon";
+    let selectedSlot = "2:30 PM";
+
+    function renderSimProviders(cat = 'all') {
+      const container = document.getElementById('simProviderList');
+      const list = cat === 'all' ? simProviders : simProviders.filter(p => p.category === cat);
+      container.innerHTML = list.map(p => `
+        <div class="bg-white p-3.5 rounded-2xl border border-brand-plum/10 shadow-xs space-y-2.5">
+          <div class="flex justify-between items-start">
+            <div>
+              <span class="text-[10px] font-bold px-2 py-0.5 rounded bg-brand-blush text-brand-plum">${p.mode}</span>
+              <h4 class="font-bold text-sm text-brand-charcoal mt-1">${p.name}</h4>
+              <p class="text-[11px] text-brand-muted">${p.service} • ${p.area}</p>
+            </div>
+            <span class="text-xs font-bold text-amber-600">★ ${p.rating}</span>
+          </div>
+          <div class="flex items-center justify-between pt-2 border-t border-brand-blush">
+            <span class="text-xs font-bold text-brand-plum">${p.price}</span>
+            <button onclick="openBooking(${p.id})" class="px-3.5 py-1.5 rounded-full bg-brand-plum text-white text-[11px] font-bold hover:bg-brand-plumDark">
+              Book Slot
+            </button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function filterSim(cat) {
+      document.querySelectorAll('.sim-cat-btn').forEach(btn => {
+        if (btn.dataset.cat === cat) {
+          btn.className = "sim-cat-btn px-3.5 py-1.5 rounded-full bg-brand-plum text-white";
+        } else {
+          btn.className = "sim-cat-btn px-3.5 py-1.5 rounded-full bg-white border border-brand-plum/15 text-brand-charcoal";
+        }
+      });
+      renderSimProviders(cat);
+    }
+
+    function switchSimTab(tab) {
+      ['explore', 'book', 'ai', 'bookings'].forEach(t => {
+        document.getElementById('sim-tab-' + t).classList.add('hidden');
+      });
+      document.getElementById('sim-tab-' + tab).classList.remove('hidden');
+    }
+
+    function openBooking(id) {
+      selectedProvider = simProviders.find(p => p.id === id) || simProviders[0];
+      document.getElementById('bookBadge').textContent = selectedProvider.mode;
+      document.getElementById('bookProviderName').textContent = selectedProvider.name;
+      document.getElementById('bookServiceInfo').textContent = `${selectedProvider.service} • ${selectedProvider.area}`;
+      document.getElementById('bookPriceDisplay').textContent = selectedProvider.price;
+      switchSimTab('book');
+    }
+
+    function setServiceMode(mode) {
+      selectedMode = mode;
+      const salonBtn = document.getElementById('modeSalonBtn');
+      const homeBtn = document.getElementById('modeHomeBtn');
+      const addrInput = document.getElementById('homeAddressInput');
+      if (mode === 'In-Salon') {
+        salonBtn.className = "py-2.5 rounded-xl bg-brand-plum text-white";
+        homeBtn.className = "py-2.5 rounded-xl bg-white border border-brand-plum/20 text-brand-charcoal";
+        addrInput.classList.add('hidden');
+      } else {
+        homeBtn.className = "py-2.5 rounded-xl bg-brand-plum text-white";
+        salonBtn.className = "py-2.5 rounded-xl bg-white border border-brand-plum/20 text-brand-charcoal";
+        addrInput.classList.remove('hidden');
+      }
+    }
+
+    function selectSlot(btn, time) {
+      selectedSlot = time;
+      document.querySelectorAll('.slot-btn').forEach(b => {
+        b.className = "slot-btn py-2 rounded-xl bg-white border border-brand-plum/20";
+      });
+      btn.className = "slot-btn py-2 rounded-xl bg-brand-plum text-white";
+    }
+
+    function confirmSimBooking() {
+      const payMethod = document.getElementById('simPayMethod').value;
+      document.getElementById('passProvider').textContent = selectedProvider.name;
+      document.getElementById('passDetails').textContent = `${selectedProvider.service} • ${selectedMode} • ${selectedSlot}`;
+      document.getElementById('passPayment').textContent = `Paid via ${payMethod}`;
+      document.getElementById('passAmount').textContent = selectedProvider.price;
+      document.getElementById('passRef').textContent = '#BOC-' + Math.floor(1000 + Math.random() * 9000);
+      switchSimTab('bookings');
+    }
+
+    function sendQuickAi(text) {
+      document.getElementById('aiInput').value = text;
+      sendAiMessage();
+    }
+
+    function sendAiMessage() {
+      const input = document.getElementById('aiInput');
+      const msg = input.value.trim();
+      if (!msg) return;
+      const box = document.getElementById('aiChatBox');
+      box.innerHTML += `<div class="bg-brand-plum text-white p-2.5 rounded-2xl rounded-tr-none ml-8">${msg}</div>`;
+      input.value = '';
+
+      let reply = "I found 3 verified specialists available today in Bahrain! Tap 'Explore' to book Luma Beauty Studio (BD 18) or Noor Bridal Artist (BD 25) with instant BenefitPay checkout.";
+      if (msg.toLowerCase().includes('nail') || msg.toLowerCase().includes('juffair')) {
+        reply = "The top-rated nail studio near Juffair is **Amal Nails Atelier** (★ 4.9), starting at BD 12.000 with slots open at 2:30 PM today!";
+      } else if (msg.toLowerCase().includes('bridal') || msg.toLowerCase().includes('home')) {
+        reply = "**Noor Bridal Studio** offers certified at-home bridal & soft glam makeup across Riffa and Manama starting at BD 25.000.";
+      }
+
+      setTimeout(() => {
+        box.innerHTML += `<div class="bg-brand-blush text-brand-charcoal p-3 rounded-2xl rounded-tl-none mr-6">${reply}</div>`;
+        box.scrollTop = box.scrollHeight;
+      }, 350);
+    }
+
+    function handleContactSubmit(e) {
+      e.preventDefault();
+      document.getElementById('contactFeedback').classList.remove('hidden');
+      e.target.reset();
+    }
+
+    // Initialize Simulator on Load
+    renderSimProviders();
+  </script>
+</body>
+</html>
